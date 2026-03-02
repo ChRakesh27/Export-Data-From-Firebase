@@ -1,7 +1,7 @@
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
 const { backup } = require("firestore-export-import");
-const serviceAccount = require("./agamasDB.json");
+const serviceAccount = require("./akBookingDB.json");
 const fs = require("fs");
 
 initializeApp({
@@ -18,13 +18,18 @@ async function startExport() {
       `✅ Found ${collections.length} collections. Starting export...`,
     );
 
+    const exportDir = "./AkBookingDB";
+    if (!fs.existsSync(exportDir)) {
+      fs.mkdirSync(exportDir);
+    }
+
     for (const collection of collections) {
       const collectionName = collection.id;
-      console.log(`� Exporting collection: ${collectionName}...`);
+      console.log(` Exporting collection: ${collectionName}...`);
 
       try {
         const data = await backup(db, collectionName);
-        const fileName = `${collectionName}.json`;
+        const fileName = `${exportDir}/${collectionName}.json`;
         fs.writeFileSync(fileName, JSON.stringify(data, null, 2));
         console.log(
           `✔️  Successfully exported ${collectionName} to ${fileName}`,
