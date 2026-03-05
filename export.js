@@ -1,9 +1,11 @@
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
 const { backup } = require("firestore-export-import");
-const serviceAccount = require("./akBookingDB.json");
-const fs = require("fs");
 
+const serviceAccount = require("./PrivateKeys/odocDB.json");
+const exportDir = "./backup/odoc";
+
+const fs = require("fs");
 initializeApp({
   credential: cert(serviceAccount),
 });
@@ -18,7 +20,6 @@ async function startExport() {
       `✅ Found ${collections.length} collections. Starting export...`,
     );
 
-    const exportDir = "./AkBookingDB";
     if (!fs.existsSync(exportDir)) {
       fs.mkdirSync(exportDir);
     }
